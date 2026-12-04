@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PD Typing World</title>
+
+<style>
+:root {
+  --blue:#168cff;
+  --purple:#713cff;
+  --bg:#070b1b;
+  --card:#111a32;
+  --text:#f4f7ff;
+  --muted:#aab5cc;
+  --width:100%;
+  --font-size:24px;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#0b1025;
+  padding:18px 5%;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #233454;
+}
+.logo {
+  font-size:25px;
+  font-weight:bold;
+  text-align:center;
+}
+.logo span {color:var(--blue)}
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:18px;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+nav a:hover {color:#45aaff}
+section {
+  padding:55px 6%;
+  scroll-margin-top:110px;
+}
+.hero {
+  text-align:center;
+  padding:100px 15px;
+  background:radial-gradient(circle at top right,#1d3678,#080d22 65%);
+}
+.hero h1 {font-size:42px}
+.hero h1 span {color:#2196ff}
+.hero p {color:var(--muted);font-size:18px}
+.btn {
+  border:0;
+  padding:15px 24px;
+  border-radius:12px;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  cursor:pointer;
+  margin:7px;
+}
+.btn:hover {opacity:.85}
+.outline {
+  background:transparent;
+  border:1px solid var(--blue);
+}
+h2 {
+  text-align:center;
+  color:#54b8ff;
+  font-size:30px;
+  margin-bottom:35px;
+}
+.card {
+  background:linear-gradient(140deg,#131e3a,#0c1429);
+  border:1px solid #29416b;
+  border-radius:18px;
+  padding:25px;
+  margin:18px auto;
+  max-width:850px;
+}
+.card h3 {color:#62baff}
+input,select,textarea {
+  background:#080e20;
+  color:white;
+  border:1px solid #38517b;
+  padding:13px;
+  border-radius:9px;
+  font-size:16px;
+  width:100%;
+  margin:8px 0 16px;
+}
+label {color:#c8d6ef;font-weight:bold}
+.passage {
+  width:var(--width);
+  max-width:100%;
+  margin:20px auto;
+  padding:20px;
+  background:#080e20;
+  border:1px solid #263e66;
+  border-radius:12px;
+  font-size:var(--font-size);
+  line-height:1.9;
+  font-family:Arial;
+  overflow-wrap:anywhere;
+}
+.correct {color:#38df9a}
+.wrong {color:#ff657c;background:#54202d}
+.current {border-bottom:2px solid #45aaff}
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-around;
+  gap:15px;
+  text-align:center;
+}
+.stat strong {
+  display:block;
+  font-size:27px;
+  color:#50baff;
+}
+#typingInput {
+  min-height:100px;
+  resize:vertical;
+}
+.keyboard {
+  max-width:650px;
+  margin:20px auto;
+  text-align:center;
+  background:#101a32;
+  padding:15px;
+  border-radius:12px;
+}
+.keyrow {
+  display:flex;
+  justify-content:center;
+  gap:5px;
+  margin:5px;
+}
+.key {
+  background:#263655;
+  padding:10px 7px;
+  min-width:27px;
+  border-radius:5px;
+  font-size:12px;
+}
+.race-track {
+  background:#080e20;
+  padding:20px;
+  border-radius:15px;
+  margin:20px 0;
+}
+.car {
+  font-size:35px;
+  transition:margin-left .2s;
+}
+.track {
+  height:5px;
+  background:#334768;
+  margin:8px 0;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+td,th {
+  padding:13px;
+  border-bottom:1px solid #344563;
+  text-align:left;
+}
+footer {
+  text-align:center;
+  padding:30px;
+  color:#9caac4;
+  background:#0b1025;
+}
+.hidden {display:none}
+.small {color:var(--muted);font-size:14px}
+@media(max-width:600px) {
+  .hero h1 {font-size:32px}
+  nav {gap:13px;font-size:13px}
+  section {padding:40px 5%}
+  h2 {font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><span>PD</span> TYPING WORLD</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#practice">PRACTICE</a>
+    <a href="#test">TEST</a>
+    <a href="#racing">RACING</a>
+    <a href="#leaderboard">LEADERBOARD</a>
+    <a href="#battle">BATTLE</a>
+    <a href="#settings">SETTINGS</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <p>✦ PRACTICE • PLAY • COMPETE • IMPROVE ✦</p>
+  <h1>PD TYPING <span>WORLD</span></h1>
+  <h3>Pullarao & Dhanalakshmi</h3>
+  <p>Improve your typing speed, accuracy<br>
+  and become a typing champion!</p>
+  <button class="btn" onclick="location.href='#practice'">
+    ⌨ START TYPING
+  </button>
+  <button class="btn outline" onclick="location.href='#racing'">
+    🏎 PLAY RACING
+  </button>
+</section>
+
+<section id="practice">
+<h2>⌨ TYPING PRACTICE</h2>
+<div class="card">
+  <h3>Daily Typing Practice</h3>
+  <p>Practice regularly and improve your accuracy.</p>
+  <div class="passage" id="practiceText">
+    The quick brown fox jumps over the lazy dog.
+    Practice typing every day to improve your speed.
+  </div>
+  <textarea id="practiceInput" placeholder="Start typing here..." oninput="practiceCheck()"></textarea>
+  <p id="practiceResult">Start your practice!</p>
+  <button class="btn" onclick="resetPractice()">RESET</button>
+</div>
+</section>
+
+<section id="test">
+<h2>⚡ TYPING SPEED TEST</h2>
+<div class="card">
+  <label>Test Duration</label>
+  <select id="duration">
+    <option value="1">1 Minute</option>
+    <option value="2">2 Minutes</option>
+    <option value="5">5 Minutes</option>
+  </select>
+
+  <div class="passage" id="testText"></div>
+  <textarea id="typingInput" placeholder="Click Start Test first..." disabled oninput="testTyping()"></textarea>
+
+  <div class="stats">
+    <div class="stat">TIME<strong id="time">60</strong></div>
+    <div class="stat">WPM<strong id="wpm">0</strong></div>
+    <div class="stat">ACCURACY<strong id="accuracy">100%</strong></div>
+  </div>
+
+  <button class="btn" onclick="startTest()">START TEST</button>
+  <button class="btn outline" onclick="resetTest()">RESET</button>
+  <p id="testResult"></p>
+</div>
+</section>
+
+<section id="racing">
+<h2>🏎 TYPING RACING GAME</h2>
+<div class="card">
+  <h3>Typing Race Challenge</h3>
+  <p>Type the given words correctly to move your racing car!</p>
+
+  <div class="race-track">
+    <div>🏁 FINISH LINE</div>
+    <div class="track"></div>
+    <div class="car" id="car">🏎️</div>
+    <div class="track"></div>
+    <div>START</div>
+  </div>
+
+  <div class="passage" id="raceText">
+    Speed is the key to success. Practice makes perfect.
+  </div>
+
+  <textarea id="raceInput" placeholder="Type here to move your car..." oninput="raceTyping()"></textarea>
+  <p id="raceProgress">Race Progress: 0%</p>
+  <p id="raceResult"></p>
+  <button class="btn" onclick="startRace()">START RACE</button>
+  <button class="btn outline" onclick="resetRace()">RESET RACE</button>
+</div>
+</section>
+
+<section id="leaderboard">
+<h2>🏆 LEADERBOARD</h2>
+<div class="card">
+  <h3>Top Typing Champions</h3>
+  <p class="small">Your best test scores are saved on this device.</p>
+  <table>
+    <thead>
+      <tr><th>Rank</th><th>Player</th><th>WPM</th></tr>
+    </thead>
+    <tbody id="leaderRows">
+      <tr><td colspan="3">No scores yet. Take a typing test!</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section id="battle">
+<h2>🎮 GAMING BATTLE</h2>
+<div class="card">
+  <h3>Typing Battle Arena</h3>
+  <p>Challenge your friends and become the typing champion!</p>
+  <p>🏆 Multiplayer typing battles are coming soon.</p>
+  <button class="btn" onclick="location.href='#racing'">PLAY RACING</button>
+</div>
+</section>
+
+<section id="settings">
+<h2>⚙ TYPING SETTINGS</h2>
+<div class="card">
+  <h3>Display Settings</h3>
+
+  <label>Maximum Width (Characters)</label>
+  <input type="number" id="widthNumber" min="0" max="200" value="0">
+  <input type="range" id="widthRange" min="0" max="200" value="0">
+  <p class="small">0 = Full Width. You can enter any number from 0 to 200.</p>
+
+  <label>Font Size</label>
+  <input type="range" id="fontSize" min="14" max="48" value="24">
+  <p id="fontLabel">24 px</p>
+
+  <label>Font Style</label>
+  <select id="fontStyle">
+    <option value="Arial">Arial</option>
+    <option value="Verdana">Verdana</option>
+    <option value="Georgia">Georgia</option>
+    <option value="monospace">Monospace</option>
+    <option value="Courier New">Courier New</option>
+  </select>
+
+  <label>Keyboard Display</label>
+  <select id="keyboardOption">
+    <option value="show">Show Keyboard</option>
+    <option value="hide">Hide Keyboard</option>
+  </select>
+
+  <div id="keyboard" class="keyboard">
+    <div class="keyrow">
+      <span class="key">Q</span><span class="key">W</span>
+      <span class="key">E</span><span class="key">R</span>
+      <span class="key">T</span><span class="key">Y</span>
+      <span class="key">U</span><span class="key">I</span>
+      <span class="key">O</span><span class="key">P</span>
+    </div>
+    <div class="keyrow">
+      <span class="key">A</span><span class="key">S</span>
+      <span class="key">D</span><span class="key">F</span>
+      <span class="key">G</span><span class="key">H</span>
+      <span class="key">J</span><span class="key">K</span>
+      <span class="key">L</span>
+    </div>
+    <div class="keyrow">
+      <span class="key">Z</span><span class="key">X</span>
+      <span class="key">C</span><span class="key">V</span>
+      <span class="key">B</span><span class="key">N</span>
+      <span class="key">M</span>
+    </div>
+    <div class="keyrow">
+      <span class="key" style="width:65%">SPACE</span>
+    </div>
+  </div>
+
+  <button class="btn" onclick="saveSettings()">SAVE SETTINGS</button>
+  <button class="btn outline" onclick="defaultSettings()">RESET SETTINGS</button>
+  <p id="settingsMessage"></p>
+</div>
+</section>
+
+<footer>
+  <h3>PD TYPING WORLD</h3>
+  <p>Practice • Play • Compete • Improve</p>
+  <p>© 2026 PD Typing World</p>
+  <p>Pullarao & Dhanalakshmi</p>
+</footer>
+
+<script>
+const passages = [
+"The quick brown fox jumps over the lazy dog. Practice typing every day to improve your speed and accuracy.",
+"Success comes from hard work and regular practice. Keep learning new skills and never stop improving yourself.",
+"Typing is an important computer skill. Good accuracy and speed can help you in education and your career.",
+"Technology makes our daily life easier. Learn computer skills and use your time wisely."
+];
+
+let testTimer = null;
+let remaining = 60;
+let testStarted = false;
+let testStartTime = 0;
+let currentPassage = "";
+let racePassage = "";
+
+function randomPassage() {
+  return passages[Math.floor(Math.random()*passages.length)];
+}
+
+// PRACTICE
+function resetPractice() {
+  document.getElementById("practiceInput").value = "";
+  document.getElementById("practiceResult").textContent = "Start your practice!";
+}
+function practiceCheck() {
+  let input = document.getElementById("practiceInput").value;
+  let target = document.getElementById("practiceText").textContent.trim();
+  let correct = 0;
+  for(let i=0;i<input.length;i++) {
+    if(input[i]===target[i]) correct++;
+  }
+  let accuracy = input.length ? Math.round(correct/input.length*100) : 100;
+  document.getElementById("practiceResult").textContent =
+    "Accuracy: "+accuracy+"% | Correct characters: "+correct;
+}
+
+// TEST
+function startTest() {
+  clearInterval(testTimer);
+  remaining = Number(document.getElementById("duration").value)*60;
+  currentPassage = randomPassage();
+  document.getElementById("testText").textContent = currentPassage;
+  document.getElementById("typingInput").value = "";
+  document.getElementById("typingInput").disabled = false;
+  document.getElementById("typingInput").focus();
+  document.getElementById("time").textContent = remaining;
+  document.getElementById("wpm").textContent = 0;
+  document.getElementById("accuracy").textContent = "100%";
+  document.getElementById("testResult").textContent = "";
+  testStarted = true;
+  testStartTime = Date.now();
+
+  testTimer = setInterval(()=>{
+    remaining--;
+    document.getElementById("time").textContent = remaining;
+    if(remaining<=0) endTest();
+  },1000);
+}
+function testTyping() {
+  if(!testStarted) return;
+  let typed = document.getElementById("typingInput").value;
+  let correct = 0;
+  for(let i=0;i<typed.length;i++) {
+    if(typed[i]===currentPassage[i]) correct++;
+  }
+  let accuracy = typed.length ? Math.round(correct/typed.length*100) : 100;
+  let elapsed = Math.max(1,(Date.now()-testStartTime)/60000);
+  let wpm = Math.round((correct/5)/elapsed);
+  document.getElementById("wpm").textContent = wpm;
+  document.getElementById("accuracy").textContent = accuracy+"%";
+
+  if(typed.length>=currentPassage.length) endTest();
+}
+function endTest() {
+  if(!testStarted) return;
+  clearInterval(testTimer);
+  testStarted = false;
+  document.getElementById("typingInput").disabled = true;
+  let wpm = Number(document.getElementById("wpm").textContent);
+  document.getElementById("testResult").textContent =
+    "Test completed! Your speed: "+wpm+" WPM";
+  saveScore(wpm);
+}
+function resetTest() {
+  clearInterval(testTimer);
+  testStarted = false;
+  document.getElementById("typingInput").value = "";
+  document.getElementById("typingInput").disabled = true;
+  document.getElementById("time").textContent = 60;
+  document.getElementById("wpm").textContent = 0;
+  document.getElementById("accuracy").textContent = "100%";
+  document.getElementById("testResult").textContent = "";
+}
+
+// RACING
+function startRace() {
+  resetRace();
+  racePassage = randomPassage();
+  document.getElementById("raceText").textContent = racePassage;
+  document.getElementById("raceInput").disabled = false;
+  document.getElementById("raceInput").focus();
+  document.getElementById("raceResult").textContent = "Race started! Go!";
+}
+function raceTyping() {
+  let typed = document.getElementById("raceInput").value;
+  let correct = 0;
+  for(let i=0;i<typed.length;i++) {
+    if(typed[i]===racePassage[i]) correct++;
+  }
+  let progress = racePassage.length ?
+    Math.min(100,Math.round(correct/racePassage.length*100)):0;
+  document.getElementById("car").style.marginLeft = progress+"%";
+  document.getElementById("raceProgress").textContent =
+    "Race Progress: "+progress+"%";
+
+  if(progress===100) {
+    document.getElementById("raceResult").textContent =
+      "🏆 Congratulations! You won the race!";
+    document.getElementById("raceInput").disabled = true;
+  }
+}
+function resetRace() {
+  document.getElementById("raceInput").value = "";
+  document.getElementById("raceInput").disabled = true;
+  document.getElementById("car").style.marginLeft = "0%";
+  document.getElementById("raceProgress").textContent = "Race Progress: 0%";
+  document.getElementById("raceResult").textContent = "";
+  racePassage = "";
+}
+
+// LEADERBOARD
+function saveScore(wpm) {
+  let scores = JSON.parse(localStorage.getItem("pdScores") || "[]");
+  scores.push({name:"You",wpm:wpm});
+  scores.sort((a,b)=>b.wpm-a.wpm);
+  scores = scores.slice(0,10);
+  localStorage.setItem("pdScores",JSON.stringify(scores));
+  showScores();
+}
+function showScores() {
+  let scores = JSON.parse(localStorage.getItem("pdScores") || "[]");
+  let rows = document.getElementById("leaderRows");
+  if(!scores.length) {
+    rows.innerHTML = '<tr><td colspan="3">No scores yet.</td></tr>';
+    return;
+  }
+  rows.innerHTML = scores.map((s,i)=>
+    `<tr><td>${i+1}</td><td>${s.name}</td><td>${s.wpm} WPM</td></tr>`
+  ).join("");
+}
+
+// SETTINGS
+function updateWidth(value) {
+  let n = Math.max(0,Math.min(200,Number(value)||0));
+  document.getElementById("widthNumber").value = n;
+  document.getElementById("widthRange").value = n;
+  document.documentElement.style.setProperty(
+    "--width", n===0 ? "100%" : n+"ch"
+  );
+}
+document.getElementById("widthNumber").addEventListener("input",e=>{
+  updateWidth(e.target.value);
+});
+document.getElementById("widthRange").addEventListener("input",e=>{
+  updateWidth(e.target.value);
+});
+
+document.getElementById("fontSize").addEventListener("input",e=>{
+  document.documentElement.style.setProperty("--font-size",e.target.value+"px");
+  document.getElementById("fontLabel").textContent=e.target.value+" px";
+});
+document.getElementById("fontStyle").addEventListener("change",e=>{
+  document.querySelectorAll(".passage").forEach(el=>{
+    el.style.fontFamily=e.target.value;
+  });
+});
+document.getElementById("keyboardOption").addEventListener("change",e=>{
+  document.getElementById("keyboard").style.display =
+    e.target.value==="show" ? "block" : "none";
+});
+
+function saveSettings() {
+  let settings = {
+    width:document.getElementById("widthNumber").value,
+    font:document.getElementById("fontSize").value,
+    style:document.getElementById("fontStyle").value,
+    keyboard:document.getElementById("keyboardOption").value
+  };
+  localStorage.setItem("pdSettings",JSON.stringify(settings));
+  document.getElementById("settingsMessage").textContent =
+    "✓ Settings saved successfully!";
+}
+function defaultSettings() {
+  updateWidth(0);
+  document.getElementById("fontSize").value=24;
+  document.getElementById("fontSize").dispatchEvent(new Event("input"));
+  document.getElementById("fontStyle").value="Arial";
+  document.getElementById("fontStyle").dispatchEvent(new Event("change"));
+  document.getElementById("keyboardOption").value="show";
+  document.getElementById("keyboardOption").dispatchEvent(new Event("change"));
+  saveSettings();
+}
+function loadSettings() {
+  let s=JSON.parse(localStorage.getItem("pdSettings") || "null");
+  if(!s) return;
+  updateWidth(s.width);
+  document.getElementById("fontSize").value=s.font;
+  document.getElementById("fontSize").dispatchEvent(new Event("input"));
+  document.getElementById("fontStyle").value=s.style;
+  document.getElementById("fontStyle").dispatchEvent(new Event("change"));
+  document.getElementById("keyboardOption").value=s.keyboard;
+  document.getElementById("keyboardOption").dispatchEvent(new Event("change"));
+}
+
+showScores();
+loadSettings();
+</script>
+
+</body>
+</html>
